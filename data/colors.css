@@ -1,0 +1,11 @@
+/* All colours. These are design choices, not official museum colours. */
+:root {
+  --black: #0b0b0b;        /* main background */
+  --white: #ffffff;        /* background of reading pages */
+  --warm-white: #f4f2ee;   /* text on black */
+  --quiet: #aaa59c;        /* secondary text on black, 7.9:1 */
+  --clay: #b5573a;         /* main illustration colour */
+  --gold: #d6a437;         /* ONLY for light, hotspots and the current selection */
+  --blue: #2f5c8a;         /* small accents */
+  --pink: #d9a0a0;         /* small accents */
+}
