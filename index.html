@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Female-head jug</title>
+  <meta name="description" content="Student concept prototype about an Attic head-jug, c. 350 BC.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="vendor/fonts/libre-baskerville-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="data/colors.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body data-step="intro">
+  <canvas id="view" tabindex="-1" aria-describedby="view-help"></canvas>
+  <p id="view-help" class="sr-only">Arrow keys turn the jug. Shift and up or down arrow moves along it. Plus and minus zoom. Zero resets the view.</p>
+
+  <button type="button" id="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.500 4.500 12l6.500 6.500"/></svg></button>
+
+  <main>
+    <section id="intro" aria-labelledby="title">
+      <div class="stage" data-stage></div>
+      <h1 id="title"><span></span> <span></span></h1>
+      <div class="intro-text">
+        <p class="subtitle"></p>
+        <div class="evidence"></div>
+        <button type="button" class="primary" id="start"></button>
+      </div>
+    </section>
+
+    <section id="explore" aria-labelledby="explore-title" hidden>
+      <h2 id="explore-title" class="sr-only" tabindex="-1">The jug</h2>
+      <div class="stage" data-stage></div>
+      <div id="spots" role="group" aria-label="Details on the jug"></div>
+      <div class="controls">
+        <p class="hint"></p>
+        <div class="buttons" role="group" aria-label="View controls">
+          <button type="button" data-do="left" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
+          <button type="button" data-do="right" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+          <button type="button" data-do="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <button type="button" data-do="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+          <button type="button" data-do="reset" class="word">Reset view</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="uses" aria-labelledby="uses-title" hidden>
+      <div class="drawn" data-stage></div>
+      <div class="said">
+        <p class="possible">Possible setting</p>
+        <h2 id="uses-title" tabindex="-1"></h2>
+        <p class="claim"></p>
+        <div class="tags"></div>
+        <button type="button" class="link support">What supports this?</button>
+        <div class="player"><button type="button" class="play">Play</button><button type="button" class="again">Replay</button><div class="time" aria-hidden="true"><i></i></div></div>
+      </div>
+    </section>
+
+    <section id="pour" aria-labelledby="pour-title" hidden>
+      <h2 id="pour-title" class="sr-only" tabindex="-1">Pour</h2>
+      <div class="stage" data-stage></div>
+      <div class="controls">
+        <div class="cue"><svg class="scene" viewBox="0 0 64 64" aria-hidden="true"></svg><p class="hint"></p></div>
+        <button type="button" class="primary start"></button>
+        <div class="manual">
+          <div class="track"><input type="range" min="0" max="88" value="0" step="1"></div>
+          <button type="button" class="press"></button>
+        </div>
+        <button type="button" class="link swap"></button>
+        <p class="sr-only" role="status"></p>
+      </div>
+    </section>
+
+    <section id="journey" aria-labelledby="journey-title" hidden>
+      <div class="drawn"></div>
+      <div class="said">
+        <h2 id="journey-title" tabindex="-1"></h2>
+        <p class="claim"></p>
+        <div class="tags"></div>
+        <button type="button" class="link support">What supports this?</button>
+      </div>
+      <div class="route">
+        <ol class="stops" aria-label="Places"></ol>
+        <div class="player"><button type="button" class="play">Play</button><button type="button" class="again">Replay</button><button type="button" class="skip">Skip to end</button></div>
+        <p class="legend"><span><svg viewBox="0 0 36 4" aria-hidden="true"><path class="solid" d="M2 2H34"/></svg>Recorded</span><span><svg viewBox="0 0 36 4" aria-hidden="true"><path class="dashed" d="M2 2H34"/></svg>Unknown</span></p>
+      </div>
+      <div class="stage" data-stage></div>
+      <div class="end">
+        <p class="see"></p>
+        <button type="button" class="primary home">Return to the jug</button>
+        <button type="button" class="link once">Replay the journey</button>
+      </div>
+    </section>
+    <nav id="settings" aria-label="Possible settings"><p>Possible settings</p></nav>
+  </main>
+
+  <div id="loading" role="status"><p></p><div class="bar"><i></i></div></div>
+  <p id="placeholder" hidden>Placeholder model</p>
+
+  <div class="hold" aria-hidden="true"></div>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="lens">
+      <div class="pic"></div>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="detail-title"></div>
+      <button type="button" class="next" aria-label="Read on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14.5 6-6 6 6"/></svg></button>
+    </div>
+    <button type="button" class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </dialog>
+
+  <dialog id="support" class="sheet" aria-labelledby="support-title">
+    <h2 id="support-title">What supports this?</h2>
+    <div class="why"></div>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+
+  <dialog id="sources" class="sheet" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources</h2>
+    <div class="why"></div>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+
+  <dialog id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How to read this</h2>
+    <dl></dl>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+
+  <article id="static" hidden></article>
+  <footer><p></p><button type="button" class="link">Sources</button></footer>
+  <noscript><p>This prototype needs JavaScript to show the jug and its text.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
