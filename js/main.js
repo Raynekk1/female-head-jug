@@ -1,6 +1,6 @@
 import { SITE, USES, JOURNEY_END } from "../data/content.js";
 import { MODEL } from "../data/model.js";
-import { evidence, howToReadButton, fillLegend } from "./evidence.js";
+import { fillLegend } from "./evidence.js";
 import { showStatic } from "./static.js";
 import { createHotspots } from "./hotspots.js";
 import { createDetail } from "./detail.js";
@@ -18,8 +18,6 @@ let viewer = null, spots = null, pour = null, current = null;
 document.title = SITE.name;
 SITE.title.forEach((word, i) => { $("#title").children[i].textContent = word; });
 $(".subtitle").textContent = SITE.subtitle;
-$("#intro .evidence").replaceWith(evidence(SITE.subtitleEvidence));
-$("#intro .evidence").append(howToReadButton());
 $("#start").textContent = SITE.startButton;
 $("#explore .hint").textContent = SITE.exploreHint;
 $("footer p").textContent = SITE.footer;

@@ -5,7 +5,7 @@ const SHAPES = {
   recorded: '<circle cx="8" cy="8" r="5" fill="currentColor"/>',
   comparable: '<circle cx="8" cy="8" r="5"/><path d="M8 3a5 5 0 0 0 0 10z" fill="currentColor" stroke="none"/>',
   interpretation: '<circle cx="8" cy="8" r="5"/>',
-  unknown: '<path d="M5.2 5.8a2.8 2.8 0 1 1 4.3 2.4c-.9.6-1.5 1.1-1.5 2.1"/><path d="M8 13.2v.1" stroke-width="2" stroke-linecap="round"/>',
+  unknown: '<circle cx="8" cy="8" r="5.6" stroke-dasharray="1.9 2.5"/><circle cx="8" cy="8" r="1.7" fill="currentColor" stroke="none"/>',
   "to-check": '<path d="M3 3h10v10H3z"/>',
 };
 

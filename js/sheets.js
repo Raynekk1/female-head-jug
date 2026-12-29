@@ -1,5 +1,5 @@
 // The white windows: "What supports this?" and "Sources".
-import { SOURCES, USES, JOURNEY, HOTSPOTS } from "../data/content.js";
+import { SITE, SOURCES, USES, JOURNEY, HOTSPOTS } from "../data/content.js";
 import { howToReadButton, sourceRefs, tag, tags } from "./evidence.js";
 import { sourceEntry } from "./detail.js";
 
@@ -14,7 +14,7 @@ export function openSupport({ claims, missing, drawing }) {
     src.append(...(c.sources.length ? sourceRefs(c.sources).map(sourceEntry) : [el("p", "Source to be added")]));
     body.append(el("p", c.text, "fact"), labels(...tags(c)), src);
   }
-  if (missing) body.append(el("h3", "What is missing"), el("p", missing), labels(tag("unknown")));
+  if (missing) body.append(el("h3", "Still to explore"), el("p", missing), labels(tag("unknown")));
   if (drawing) body.append(el("h3", "The drawing"), el("p", drawing), labels(tag("interpretation")));
   body.append(howToReadButton());
   box.showModal();
@@ -34,6 +34,7 @@ export function openSources() {
     group("Source to check", true);
     const open = [...HOTSPOTS.flatMap((h) => h.claims), ...USES.flatMap((u) => u.claims), ...JOURNEY].filter((c) => !c.sources.length);
     if (open.length) { body.append(el("h3", "Source to be added")); for (const c of open) body.append(el("p", c.text, "open")); }
+    body.append(howToReadButton(), el("p", SITE.notice, "notice"));
   }
   box.showModal();
   box.scrollTop = 0;

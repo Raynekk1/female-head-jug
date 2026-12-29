@@ -40,4 +40,5 @@ export function showStatic(root) {
     if (s.url) { const a = add("a", s.url, li); a.href = s.url; a.rel = "noreferrer"; }
     if (s.status === "to-check") add("p", `Source to check. ${s.note}`, li);
   }
+  add("p", SITE.notice).className = "notice";
 }
