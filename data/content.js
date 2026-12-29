@@ -2,7 +2,7 @@
 // ALL WORDS, EVIDENCE LABELS AND SOURCES LIVE IN THIS FILE.
 // Edit the text between the quotation marks, save, and reload the page.
 //
-// label   : recorded | comparable | interpretation | unknown
+// label   : recorded | comparable | interpretation | unknown (shown as "Yet to be discovered")
 // sources : ["S1"]  or with a page  [{ id: "S3", page: "p. 376" }]
 //           "own" = the author's own interpretation
 //           []    = shows "Source to be added"
@@ -18,9 +18,10 @@ export const SITE = {
   subtitle: "Attica, c. 350 BC",
   subtitleEvidence: { label: "recorded", sources: ["S1"] },
   startButton: "Explore the jug",
-  exploreHint: "Drag to turn. Pinch or scroll to zoom. Choose a point of light to read.",
+  exploreHint: "Drag to turn. Pinch or scroll to zoom. Tap a light to read.",
   loading: "Loading the jug",
-  footer:
+  footer: "Student project. Not affiliated with the British Museum.",   // the short line at the foot of every screen
+  notice:                                                                // the full statement, in the Sources window
     "Student concept prototype. Not affiliated with the British Museum. Illustrations are interpretive.",
   imageAlt:
     "3D model of a terracotta jug shaped as a woman’s head, with a wreath of flowers, small figures around the neck, a spouted lip and a tall double handle.",
@@ -49,7 +50,7 @@ export const LABELS = {
   recorded: { name: "Recorded", meaning: "Stated directly in a museum record or catalogue." },
   comparable: { name: "Comparable", meaning: "Known from similar objects, not from this jug." },
   interpretation: { name: "Interpretation", meaning: "An explanation by a scholar or by the author of this project." },
-  unknown: { name: "Unknown", meaning: "No record has been found." },
+  unknown: { name: "Yet to be discovered", meaning: "No record has been found so far." },
   "to-check": { name: "Source to check", meaning: "The original source has not been checked yet." },
 };
 
@@ -82,7 +83,7 @@ export const SOURCES = {
     text: "Bundrick, S. D. (2019). Athens, Etruria, and the Many Lives of Greek Figured Pottery, ch. 5.",
     url: "",
     status: "to-check",
-    note: "Only a search excerpt has been seen. Page number unknown.",
+    note: "Only a search excerpt has been seen. Page number to be added.",
   },
 };
 
@@ -130,7 +131,7 @@ export const HOTSPOTS = [
     title: "Colour",
     claims: [
       { text: "Her skin was painted white, her hair pink and the back of her head blue.", label: "recorded", sources: ["S1"] },
-      { text: "The original shades are not known.", label: "unknown", sources: ["S1"] },
+      { text: "The original shades are still to be discovered.", label: "unknown", sources: ["S1"] },
     ],
   },
   {
@@ -147,7 +148,7 @@ export const USES = [
     id: "display",
     title: "Display",
     drawing: "In a house, the owner shows the jug to a guest. The people, their clothes and the room are imagined.",
-    missing: "This source is about figure vases from Olynthos, not this jug. Who owned it first, and where it stood, is not known.",
+    missing: "This source is about figure vases from Olynthos, not this jug. Who owned it first, and where it stood, is still to be discovered.",
     claims: [
       { text: "At Olynthos, figure vases of the mid-fourth century BC were mainly kept in private collections.", label: "comparable", sources: [{ id: "S3", page: "p. 367" }] },
     ],
@@ -166,7 +167,7 @@ export const USES = [
     title: "Ritual",
     // what the animation shows, and what the evidence does not tell us
     drawing: "In an Etruscan sanctuary, a woman tips the jug and pours liquid onto the ground. Her clothes, her gesture and the building are imagined.",
-    missing: "These sources are cited for similar jugs, not for this one. Whether this jug was ever used in this way is not known.",
+    missing: "These sources are cited for similar jugs, not for this one. Whether this jug was ever used in this way is still an open question.",
     claims: [
       { text: "Similar head-jugs were used to pour liquid onto the ground in ceremonies for Persephone.", label: "comparable", sources: ["S4"] },
       { text: "Head-jugs have also been found at Gravisca, the port of Tarquinia.", label: "comparable", sources: ["S5"] },
@@ -187,8 +188,8 @@ export const USES = [
 // lineToNext: "solid" = recorded, "dashed" = unknown
 export const JOURNEY = [
   { id: "attica", title: "Attica, c. 350 BC", text: "Made, painted and gilded in Attica.", label: "recorded", sources: ["S1"], lineToNext: "dashed" },
-  { id: "sea", title: "Across the sea", text: "How and when it left Greece is not known.", label: "unknown", sources: [], lineToNext: "dashed" },
-  { id: "etruria", title: "Etruria", text: "It reached Tarquinia. Who owned it is not known.", label: "unknown", sources: [], lineToNext: "dashed" },
+  { id: "sea", title: "Across the sea", text: "How and when it left Greece is still to be discovered.", label: "unknown", sources: [], lineToNext: "dashed" },
+  { id: "etruria", title: "Etruria", text: "It reached Tarquinia. Who owned it is still to be discovered.", label: "unknown", sources: [], lineToNext: "dashed" },
   { id: "findspot", title: "Findspot", text: "It was found at Tarquinia. The date and circumstances are not recorded on the museum page.", label: "recorded", sources: ["S1"], lineToNext: "dashed" },
   { id: "london", title: "London, 1841", text: "The British Museum bought it from John Robert Steuart.", label: "recorded", sources: ["S1"], lineToNext: "solid" },
   { id: "room20", title: "Room 20, today", text: "It is displayed under the theme “Luxury”.", label: "recorded", sources: ["S1"], lineToNext: null },
